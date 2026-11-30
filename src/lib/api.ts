@@ -117,6 +117,8 @@ export interface Goal {
 }
 
 export interface Session {
+  /** Whether this session may sign that one out (a new one can't sign out older ones). */
+  revocable: boolean;
   id: string;
   method: string;
   userAgent: string;
