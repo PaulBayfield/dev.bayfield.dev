@@ -3,8 +3,9 @@
 import { Hono, type Context } from "hono";
 import { stream } from "hono/streaming";
 import { sql } from "./db.ts";
-import { APP_VERSION, UPDATE_CHECK, mail, oidc } from "./config.ts";
+import { SESSION_MAX_DAYS, APP_VERSION, UPDATE_CHECK, mail, oidc } from "./config.ts";
 import { requireAdmin, requireUser, signOutEverywhere, type AppEnv } from "./auth.ts";
+import { DURATIONS, TOO_RECENT, canRevoke, isDuration, rememberDays, sessionExpiry } from "./sessions.ts";
 import { newApiKey, sha256 } from "./crypto.ts";
 import { rebuildRollup, recompute } from "./durations.ts";
 import { goalProgress, listGoals } from "./goals.ts";
@@ -210,7 +211,7 @@ api.get("/sessions", async (c) => {
 
 api.delete("/sessions/:id", async (c) => {
   const user = c.get("user");
-  const rows = await sql<{ id: string }[]>`SELECT id FROM sessions WHERE user_id = ${user.id}`;
+  const rows = await sql<{ id: string; createdAt: Date }[]>`SELECT id, created_at FROM sessions WHERE user_id = ${user.id}`;
   const target = rows.find((r) => sha256(r.id).slice(0, 24) === c.req.param("id"));
   if (target) await sql`DELETE FROM sessions WHERE id = ${target.id}`;
   return c.json({ ok: true });

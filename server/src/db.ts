@@ -200,6 +200,9 @@ const MIGRATIONS: string[] = [
   );
   ALTER TABLE daily_stats SET (autovacuum_vacuum_scale_factor = 0.05, autovacuum_analyze_scale_factor = 0.05);
   `,
+  /* each device picks how long it stays signed in without activity */ `
+  ALTER TABLE sessions ADD COLUMN idle_days integer NOT NULL DEFAULT 30;
+  `,
 ];
 
 export async function migrate() {

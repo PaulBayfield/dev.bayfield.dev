@@ -83,5 +83,12 @@ export const CLIENT_IP_HEADER = process.env.CLIENT_IP_HEADER?.toLowerCase();
 /** Heartbeats older than this are rejected (the CLI's offline queue can replay old ones). */
 export const HEARTBEAT_MAX_AGE_DAYS = Number(process.env.HEARTBEAT_MAX_AGE_DAYS ?? 365);
 
-/** How long a session lasts without being used. */
-export const SESSION_IDLE_DAYS = Number(process.env.SESSION_IDLE_DAYS ?? 30);
+const days = (name: string, fallback: number) => {
+  const v = Number(process.env[name] || fallback);
+  if (!Number.isFinite(v) || v <= 0) throw new Error(`${name} must be a number of days (see server/.env.example)`);
+  return v;
+};
+/** A device that hasn't picked its own duration stays signed in this long without activity. */
+export const SESSION_IDLE_DAYS = days("SESSION_IDLE_DAYS", 30);
+/** However active, a session ends this long after its sign-in. */
+export const SESSION_MAX_DAYS = days("SESSION_MAX_DAYS", 90);
