@@ -146,8 +146,8 @@ api.patch("/profile", async (c) => {
   const b = await body(c);
   const patch: Record<string, unknown> = {};
   if (b.name !== undefined || b.email !== undefined) {
-    // The provider owns the identity of SSO accounts: only an admin changes it.
-    if (user.oidcSub && !user.isAdmin) throw new HttpError(403, "Your name and email come from single sign-on. Ask an admin to change them.");
+    // The provider owns the identity of SSO accounts.
+    if (user.oidcSub) throw new HttpError(403, "Your name and email come from single sign-on.");
     Object.assign(patch, await identityPatch(b, user.id));
   }
   if (b.timezone !== undefined) {
@@ -454,19 +454,6 @@ admin.get("/users", async (c) =>
   ),
 );
 
-admin.post("/users", async (c) => {
-  const b = await body(c);
-  const id = str(b.username, 63);
-  const email = str(b.email, 255).toLowerCase() || null;
-  if (!USERNAME.test(id)) throw bad("Usernames use letters, numbers, dots, dashes and underscores.");
-  const [taken] = await sql`SELECT 1 FROM users WHERE lower(id) = lower(${id}) OR (${email}::text IS NOT NULL AND lower(email) = ${email})`;
-  if (taken) throw new HttpError(409, "That username or email is taken");
-  await sql`
-    INSERT INTO users (id, name, email, is_admin)
-    VALUES (${id}, ${str(b.name, 100)}, ${email}, ${b.isAdmin === true})`;
-  return c.json({ ok: true }, 201);
-});
-
 admin.patch("/users/:id", async (c) => {
   const b = await body(c);
   const id = c.req.param("id");
@@ -474,8 +461,8 @@ admin.patch("/users/:id", async (c) => {
     if (!b.isAdmin && id === c.get("user").id) throw bad("You can't remove your own admin rights");
     await sql`UPDATE users SET is_admin = ${b.isAdmin} WHERE id = ${id}`;
   }
-  const identity = await identityPatch(b, id);
-  if (Object.keys(identity).length) await sql`UPDATE users SET ${sql(identity)} WHERE id = ${id}`;
+  // Names and emails come from single sign-on, set again at every sign-in.
+  if (b.name !== undefined || b.email !== undefined) throw new HttpError(403, "Names and emails come from single sign-on.");
   if (b.signOut === true) await signOutEverywhere(id);
   return c.json({ ok: true });
 });
