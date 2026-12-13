@@ -1,8 +1,7 @@
+import { Folder, Search, ToolbarExtras } from "@paulbayfield/ui";
 import { useMemo, useState, type CSSProperties } from "react";
 import { useApp } from "../lib/app";
 import { useSettings } from "../lib/settings";
-import { Folder, Search } from "./icons";
-import { Toolbar } from "./Toolbar";
 
 type SortKey = "name" | "lastDay" | "recent" | "seconds";
 
@@ -36,50 +35,49 @@ export function ProjectsPage() {
 
   return (
     <>
-      <Toolbar title={t("projects")}>
+      <ToolbarExtras>
         <div className="search-field">
           <Search size={14} />
           <input className="text-field" placeholder={t("searchProjects")} value={search} onChange={(e) => setSearch(e.target.value)} aria-label={t("searchProjects")} />
         </div>
-      </Toolbar>
-      <div className="content">
-        <div className="page">
-          {!projects ? (
-            <div className="skeleton" style={{ height: 320 }} />
-          ) : projects.length === 0 ? (
-            <div className="empty-state">
-              <Folder size={32} />
-              <p>{t("noProjects")}</p>
-            </div>
-          ) : (
-            <table className="project-table">
-              <thead>
-                <tr>
-                  {header("name", t("project"))}
-                  {header("lastDay", t("lastActive"), "hide-mobile")}
-                  {header("recent", t("last30Short"), "num")}
-                  {header("seconds", t("totalTime"), "num")}
+      </ToolbarExtras>
+      <div className="page">
+        {!projects ? (
+          <div className="skeleton" style={{ height: 320 }} />
+        ) : projects.length === 0 ? (
+          <div className="empty-state">
+            <Folder size={32} />
+            <p>{t("noProjects")}</p>
+          </div>
+        ) : (
+          <table className="project-table">
+            <thead>
+              <tr>
+                {header("name", t("project"))}
+                {header("lastDay", t("lastActive"), "hide-mobile")}
+                {header("recent", t("last30Short"), "num")}
+                {header("seconds", t("totalTime"), "num")}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((p) => (
+                <tr key={p.name} onClick={() => navigate({ name: "project", project: p.name }, { range: "all_time" })}>
+                  <td>
+                    <span className="project-name">
+                      <span className="project-dot" style={{ "--c": projectColor(p.name) } as CSSProperties} />
+                      <span>{p.name || t("unknown")}</span>
+                    </span>
+                  </td>
+                  <td className="hide-mobile muted">{f.mediumDate(p.lastDay)}</td>
+                  <td className="num muted">{p.recent > 0 ? f.duration(p.recent) : "—"}</td>
+                  <td className="num">{f.duration(p.seconds)}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {rows.map((p) => (
-                  <tr key={p.name} onClick={() => navigate({ name: "project", project: p.name }, { range: "all_time" })}>
-                    <td>
-                      <span className="project-name">
-                        <span className="project-dot" style={{ "--c": projectColor(p.name) } as CSSProperties} />
-                        <span>{p.name || t("unknown")}</span>
-                      </span>
-                    </td>
-                    <td className="hide-mobile muted">{f.mediumDate(p.lastDay)}</td>
-                    <td className="num muted">{p.recent > 0 ? f.duration(p.recent) : "—"}</td>
-                    <td className="num">{f.duration(p.seconds)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-        </div>
+              ))}
+            </tbody>
+          </table>
+        )}
       </div>
+
     </>
   );
 }

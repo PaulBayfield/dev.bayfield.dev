@@ -1,6 +1,5 @@
-import { useApi } from "../../lib/hooks";
+import { useApi, PageHeader, Row } from "@paulbayfield/ui";
 import { useSettings } from "../../lib/settings";
-import { PageHeader, Row } from "./common";
 
 interface Statistics {
   you: {
@@ -47,7 +46,7 @@ export function StatisticsPage() {
   const uptime = (s: number) => (s >= 86400 ? t("daysN", { n: Math.floor(s / 86400) }) : s >= 3600 ? `${Math.floor(s / 3600)} h` : `${Math.floor(s / 60)} min`);
   // The relative part only while it says something the date doesn't ("3 h ago"); past a month it's the date again.
   const when = (d: string | null) =>
-    !d ? "—" : Date.now() - Date.parse(d) < 30 * 86400_000 ? `${f.mediumDate(d.slice(0, 10))} · ${f.relative(d, t)}` : f.mediumDate(d.slice(0, 10));
+    !d ? "—" : Date.now() - Date.parse(d) < 30 * 86400_000 ? `${f.mediumDate(d.slice(0, 10))} · ${f.relative(d)}` : f.mediumDate(d.slice(0, 10));
 
   if (error) return <p className="error-text">{error}</p>;
   if (!data) return <div className="skeleton" style={{ height: 320 }} />;
@@ -130,7 +129,7 @@ export function StatisticsPage() {
                     <td className="num">{n(u.heartbeats)}</td>
                     <td className="num">{f.duration(u.seconds)}</td>
                     <td className="num">{n(u.days)}</td>
-                    <td className="num muted">{u.last ? f.relative(u.last, t) : "—"}</td>
+                    <td className="num muted">{u.last ? f.relative(u.last) : "—"}</td>
                   </tr>
                 ))}
               </tbody>

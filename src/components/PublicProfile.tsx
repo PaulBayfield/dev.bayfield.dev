@@ -1,11 +1,10 @@
+import { useApi, Avatar } from "@paulbayfield/ui";
 import { useEffect, useMemo } from "react";
 import type { Dimension, PublicProfile as Profile } from "../lib/api";
 import { editorColor, languageColor } from "../lib/colors";
-import { useApi } from "../lib/hooks";
 import { useSettings } from "../lib/settings";
 import type { StringKey } from "../lib/i18n";
 import { Breakdown, Heatmap, TimeChart, bucketize } from "./charts";
-import { Avatar } from "./common";
 
 const PANELS: { dim: Dimension; label: StringKey }[] = [
   { dim: "language", label: "languages" },

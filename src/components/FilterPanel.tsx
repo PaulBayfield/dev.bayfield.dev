@@ -1,15 +1,14 @@
 // The side panel on the right (like Calendar's event panel): every value of every dimension in the
 // current range, to filter the page by. Toggled with "." or the button at the end of the toolbar.
 
+import { useApi, Check, Search, X, useShell } from "@paulbayfield/ui";
 import { useState, type CSSProperties } from "react";
 import { query as qs, type Dimension, type Summary } from "../lib/api";
 import { useApp } from "../lib/app";
 import { editorColor, languageColor } from "../lib/colors";
-import { useApi } from "../lib/hooks";
 import { filtersOf, rangeParams } from "../lib/range";
 import { useSettings } from "../lib/settings";
 import type { StringKey } from "../lib/i18n";
-import { Check, Search, X } from "./icons";
 
 const SECTIONS: { dim: Dimension; label: StringKey }[] = [
   { dim: "project", label: "projects" },
@@ -25,7 +24,8 @@ const LIMIT = 6;
 
 export function FilterPanel({ project }: { project?: string }) {
   const { t } = useSettings();
-  const { query, setQuery, togglePanel } = useApp();
+  const { query, setQuery } = useApp();
+  const { togglePanel } = useShell();
   // Values come from the whole range (on a project page, that project), not narrowed by the other
   // filters: picking a language shouldn't hide the other languages you might switch to.
   const base = { ...rangeParams(query), ...(project !== undefined ? { project } : {}) };

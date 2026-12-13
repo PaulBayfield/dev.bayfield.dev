@@ -1,31 +1,26 @@
-// UI strings (English / French) and number, date and duration formats.
+import type { Translate as SharedTranslate, UiStringKey } from "@paulbayfield/ui";
+import type { useSettings } from "./settings";
+
+// DevTime's strings (English / French); the shared ones are in @paulbayfield/ui.
 
 const en = {
   appName: "DevTime",
-  devSignIn: "Development sign-in",
   pending: "Not signed in yet",
   pendingHint: "Claimed by the first sign-in with this email or username.",
   signOutEverywhere: "Sign out everywhere",
-  newUserHint: "They sign in with {name}: the account is claimed by the first sign-in with this email or username.",
   filters: "Filters",
   togglePanel: "Toggle filters panel",
   previous: "Previous",
   next: "Next",
   pickRange: "Pick the first day, then the last",
-  pages: "Pages",
   searchPlaceholder: "Search projects, languages, settings…",
-  noResults: "No results",
   statistics: "Statistics",
   statisticsHint: "How much data DevTime holds, and how the server is doing.",
-  shortcuts: "Shortcuts",
-  scSearch: "Search",
   scToday: "Today",
   scNav: "Previous / next period",
   scRanges: "This week / month / year, all time",
   scLastDays: "Last 7 / 30 days, 12 months",
-  scSidebar: "Toggle sidebar",
   scPanel: "Toggle filters panel",
-  scClose: "Close / cancel",
   yourData: "Your data",
   heartbeatsLabel: "Heartbeats",
   heartbeatsHint: "Each one is a few seconds of activity sent by an editor.",
@@ -46,12 +41,8 @@ const en = {
   dashboard: "Dashboard",
   projects: "Projects",
   goals: "Goals",
-  settings: "Settings",
-  search: "Search",
-  toggleSidebar: "Toggle sidebar",
   recentProjects: "Recent projects",
   allProjects: "All projects",
-  signOut: "Sign out",
   // Ranges
   today: "Today",
   yesterday: "Yesterday",
@@ -114,7 +105,6 @@ const en = {
   noDataYet: "No data yet",
   noDataYetHint: "Add an API key to your editor and your coding time shows up here within a minute.",
   setUpEditor: "Set up an editor",
-  loading: "Loading…",
   error: "Something went wrong",
   retry: "Retry",
   hoursShort: "{n}h",
@@ -157,42 +147,21 @@ const en = {
   noGoalsHint: "Set a daily or weekly target, for all your coding or one project or language.",
   hours: "Hours",
   minutes: "Minutes",
-  save: "Save",
-  cancel: "Cancel",
-  delete: "Delete",
-  close: "Close",
-  create: "Create",
-  copy: "Copy",
-  copied: "Copied",
   // Sign-in
-  signIn: "Sign in",
-  signInWith: "Continue with {name}",
-  username: "Username",
   displayName: "Name",
   signInTagline: "Coding time from your editors.",
   // Settings pages
-  profile: "Profile",
   profileHint: "Your account on this DevTime server.",
-  preferences: "Preferences",
-  preferencesHint: "How the app looks, kept on this device.",
-  security: "Security",
   securityHint: "You sign in with {name}, which also handles two-factor authentication. These are the devices signed in to DevTime.",
   editorsAndKeys: "Editors & API keys",
   editorsHint: "Editor plugins send heartbeats through wakatime-cli, authenticated by an API key.",
-  data: "Data",
   dataHint: "How time is counted, and what you can do with your data.",
   sharing: "Sharing",
   sharingHint: "A public page, an API and badges for your README. All off until you turn them on.",
   reports: "Weekly report",
   reportsHint: "A summary of last week by email, on the first day of your week.",
-  users: "Users",
   usersHint: "Everyone with an account on this server.",
-  about: "About",
   // Profile
-  nameLabel: "Name",
-  emailLabel: "Email",
-  identityLocked: "From {name}. Only an admin can change your name and email.",
-  editUser: "Edit user",
   usersHintStats: "Coding time: last 7 days · total.",
   emailHint: "Used for the weekly report, and to match your single sign-on account.",
   usernameHint: "Your account name, from single sign-on. Public links use your public username (Sharing).",
@@ -201,45 +170,15 @@ const en = {
   weekStart: "Week starts on",
   monday: "Monday",
   sunday: "Sunday",
-  saved: "Saved",
-  deleteAccount: "Delete account",
   deleteAccountHint: "Removes your account and all its data. This can't be undone.",
-  typeToConfirm: "Type {word} to confirm",
   // Preferences
-  appearance: "Appearance",
-  themeSystem: "System",
-  themeLight: "Light",
-  themeDark: "Dark",
-  themeRosepine: "Rosé Pine",
-  themeRosepineDawn: "Rosé Pine Dawn",
-  manageThemes: "Create and edit themes",
-  manageThemesHint: "Your own themes are made on prefs.bayfield.dev and show up in every app.",
-  languageLabel: "Language",
-  automatic: "Automatic",
   timeFormat: "Time format",
-  prefsTitle: "Shared with my other apps",
   prefsLabel: "Theme, language, time format, durations and time zone",
-  prefsHint: "Follow what you choose in any bayfield.dev app, here and on your other devices.",
-  prefsConnected: "Synced with prefs.bayfield.dev as {email}.",
-  prefsApprove: "Approve it in the browser that just opened, then come back here.",
-  prefsOffline: "prefs.bayfield.dev can't be reached right now: changes will be sent later.",
-  prefsConnect: "Connect",
-  prefsDisconnect: "Disconnect",
   durationFormat: "Durations",
   durationLong: "2 h 30 min",
   durationShort: "2:30",
   durationDecimal: "2.5 h",
   // Security
-  sessions: "Signed-in devices",
-  thisDevice: "This device",
-  signOutDevice: "Sign out",
-  sessionsProtected: "A session opened less than 72 hours ago can't sign out older ones. Use one of your older devices, or try again later.",
-  sessionDuration: "Stay signed in on this device",
-  sessionDurationHint: "How long without activity before signing in again, up to {days} days after signing in. Pick a short duration on a shared computer.",
-  sessionDay: "{count} day",
-  sessionDays: "{count} days",
-  signOutOthers: "Sign out other devices",
-  lastActiveAt: "Active {when}",
   // Keys & editors
   apiUrl: "API URL",
   apiKeys: "API keys",
@@ -310,34 +249,17 @@ const en = {
   sendTest: "Send a test",
   testSent: "Test report sent to {email}",
   // Users
-  newUser: "New user",
   admin: "Admin",
   makeAdmin: "Make admin",
   removeAdmin: "Remove admin",
   deleteUser: "Delete user",
   deleteUserConfirm: "Deletes {name} and all their data.",
-  userCreated: "User created",
   you: "you",
   lastSeen: "Last seen {when}",
   neverSeen: "Never signed in",
   // About
-  version: "Version {version}",
   aboutText: "Self-hosted coding time tracking, compatible with the WakaTime editor plugins.",
-  sourceCode: "Source code",
-  updates: "Updates",
-  checkingUpdates: "Checking for updates…",
-  upToDate: "You're on the latest version.",
-  updateCheckFailed: "Couldn't check for updates.",
-  updateCheckOff: "Update checks are turned off on this server (UPDATE_CHECK).",
-  noReleases: "No releases published yet.",
-  checkForUpdates: "Check for updates",
   updateAvailable: "DevTime {version} is available.",
-  updateHowTo: "Pull the latest image and restart to update.",
-  updateShort: "Update available",
-  lastChecked: "checked {when}",
-  whatsNew: "What's new",
-  allVersions: "All versions",
-  releaseNotes: "Releases",
   // Public profile
   publicTitle: "{name}'s coding time",
   publicRange: "Last {n} days",
@@ -345,40 +267,28 @@ const en = {
   notShared: "This profile isn't public.",
   poweredBy: "Tracked with DevTime",
   // Time
-  justNow: "just now",
-  minutesAgo: "{n} min ago",
-  hoursAgo: "{n} h ago",
-  daysAgo: "{n} days ago",
 };
 
 export type StringKey = keyof typeof en;
 
 const fr: Record<StringKey, string> = {
   appName: "DevTime",
-  devSignIn: "Connexion de développement",
   pending: "Jamais connecté",
   pendingHint: "Associé à la première connexion avec cet e-mail ou ce nom d'utilisateur.",
   signOutEverywhere: "Déconnecter partout",
-  newUserHint: "La personne se connecte avec {name} : le compte est associé à la première connexion avec cet e-mail ou ce nom d'utilisateur.",
   filters: "Filtres",
   togglePanel: "Afficher / masquer les filtres",
   previous: "Précédent",
   next: "Suivant",
   pickRange: "Choisissez le premier jour, puis le dernier",
-  pages: "Pages",
   searchPlaceholder: "Rechercher des projets, langages, réglages…",
-  noResults: "Aucun résultat",
   statistics: "Statistiques",
   statisticsHint: "La quantité de données de DevTime, et l'état du serveur.",
-  shortcuts: "Raccourcis",
-  scSearch: "Rechercher",
   scToday: "Aujourd'hui",
   scNav: "Période précédente / suivante",
   scRanges: "Cette semaine / ce mois / cette année, depuis le début",
   scLastDays: "7 / 30 derniers jours, 12 mois",
-  scSidebar: "Afficher/masquer la barre latérale",
   scPanel: "Afficher/masquer les filtres",
-  scClose: "Fermer / annuler",
   yourData: "Vos données",
   heartbeatsLabel: "Heartbeats",
   heartbeatsHint: "Chacun représente quelques secondes d'activité envoyées par un éditeur.",
@@ -398,12 +308,8 @@ const fr: Record<StringKey, string> = {
   dashboard: "Tableau de bord",
   projects: "Projets",
   goals: "Objectifs",
-  settings: "Réglages",
-  search: "Rechercher",
-  toggleSidebar: "Afficher / masquer la barre latérale",
   recentProjects: "Projets récents",
   allProjects: "Tous les projets",
-  signOut: "Se déconnecter",
   today: "Aujourd'hui",
   yesterday: "Hier",
   thisWeek: "Cette semaine",
@@ -463,7 +369,6 @@ const fr: Record<StringKey, string> = {
   noDataYet: "Pas encore de données",
   noDataYetHint: "Ajoutez une clé d'API à votre éditeur : votre temps de code apparaîtra ici en une minute.",
   setUpEditor: "Configurer un éditeur",
-  loading: "Chargement…",
   error: "Une erreur est survenue",
   retry: "Réessayer",
   hoursShort: "{n} h",
@@ -504,39 +409,18 @@ const fr: Record<StringKey, string> = {
   noGoalsHint: "Fixez une cible quotidienne ou hebdomadaire, pour tout votre code ou un projet ou langage.",
   hours: "Heures",
   minutes: "Minutes",
-  save: "Enregistrer",
-  cancel: "Annuler",
-  delete: "Supprimer",
-  close: "Fermer",
-  create: "Créer",
-  copy: "Copier",
-  copied: "Copié",
-  signIn: "Se connecter",
-  signInWith: "Continuer avec {name}",
-  username: "Nom d'utilisateur",
   displayName: "Nom",
   signInTagline: "Le temps de code de vos éditeurs.",
-  profile: "Profil",
   profileHint: "Votre compte sur ce serveur DevTime.",
-  preferences: "Préférences",
-  preferencesHint: "L'apparence de l'app, gardée sur cet appareil.",
-  security: "Sécurité",
   securityHint: "Vous vous connectez avec {name}, qui gère aussi la double authentification. Voici les appareils connectés à DevTime.",
   editorsAndKeys: "Éditeurs et clés d'API",
   editorsHint: "Les plugins d'éditeur envoient des heartbeats via wakatime-cli, authentifiés par une clé d'API.",
-  data: "Données",
   dataHint: "Comment le temps est compté, et ce que vous pouvez faire de vos données.",
   sharing: "Partage",
   sharingHint: "Une page publique, une API et des badges pour votre README. Tout est désactivé tant que vous ne l'activez pas.",
   reports: "Rapport hebdomadaire",
   reportsHint: "Un résumé de la semaine passée par e-mail, le premier jour de votre semaine.",
-  users: "Utilisateurs",
   usersHint: "Tous les comptes de ce serveur.",
-  about: "À propos",
-  nameLabel: "Nom",
-  emailLabel: "E-mail",
-  identityLocked: "Issu de {name}. Seul un administrateur peut modifier votre nom et votre e-mail.",
-  editUser: "Modifier l'utilisateur",
   usersHintStats: "Temps de code : 7 derniers jours · total.",
   emailHint: "Utilisé pour le rapport hebdomadaire et pour associer votre compte d'authentification unique.",
   usernameHint: "Le nom de votre compte, issu de l'authentification unique. Les liens publics utilisent votre nom d'utilisateur public (Partage).",
@@ -545,43 +429,13 @@ const fr: Record<StringKey, string> = {
   weekStart: "La semaine commence le",
   monday: "Lundi",
   sunday: "Dimanche",
-  saved: "Enregistré",
-  deleteAccount: "Supprimer le compte",
   deleteAccountHint: "Supprime votre compte et toutes ses données. Action irréversible.",
-  typeToConfirm: "Tapez {word} pour confirmer",
-  appearance: "Apparence",
-  themeSystem: "Système",
-  themeLight: "Clair",
-  themeDark: "Sombre",
-  themeRosepine: "Rosé Pine",
-  themeRosepineDawn: "Rosé Pine Dawn",
-  manageThemes: "Créer et modifier des thèmes",
-  manageThemesHint: "Vos propres thèmes se créent sur prefs.bayfield.dev et apparaissent dans toutes les applications.",
-  languageLabel: "Langue",
-  automatic: "Automatique",
   timeFormat: "Format de l'heure",
-  prefsTitle: "Partagé avec mes autres applications",
   prefsLabel: "Thème, langue, format de l'heure, durées et fuseau horaire",
-  prefsHint: "Suivre ce que vous choisissez dans n'importe quelle application bayfield.dev, ici et sur vos autres appareils.",
-  prefsConnected: "Synchronisé avec prefs.bayfield.dev en tant que {email}.",
-  prefsApprove: "Validez dans le navigateur qui vient de s'ouvrir, puis revenez ici.",
-  prefsOffline: "prefs.bayfield.dev est injoignable pour l'instant : les changements seront envoyés plus tard.",
-  prefsConnect: "Connecter",
-  prefsDisconnect: "Déconnecter",
   durationFormat: "Durées",
   durationLong: "2 h 30 min",
   durationShort: "2:30",
   durationDecimal: "2,5 h",
-  sessions: "Appareils connectés",
-  thisDevice: "Cet appareil",
-  signOutDevice: "Déconnecter",
-  sessionsProtected: "Une session ouverte depuis moins de 72 heures ne peut pas déconnecter les plus anciennes. Utilisez l'un de vos appareils plus anciens, ou réessayez plus tard.",
-  sessionDuration: "Rester connecté sur cet appareil",
-  sessionDurationHint: "Durée sans activité avant de devoir se reconnecter, dans la limite de {days} jours après la connexion. Choisissez une durée courte sur un ordinateur partagé.",
-  sessionDay: "{count} jour",
-  sessionDays: "{count} jours",
-  signOutOthers: "Déconnecter les autres appareils",
-  lastActiveAt: "Actif {when}",
   apiUrl: "URL de l'API",
   apiKeys: "Clés d'API",
   newKey: "Nouvelle clé",
@@ -647,121 +501,27 @@ const fr: Record<StringKey, string> = {
   mailOff: "L'envoi d'e-mails n'est pas configuré sur ce serveur (SMTP_URL).",
   sendTest: "Envoyer un test",
   testSent: "Rapport de test envoyé à {email}",
-  newUser: "Nouvel utilisateur",
   admin: "Admin",
   makeAdmin: "Rendre admin",
   removeAdmin: "Retirer les droits admin",
   deleteUser: "Supprimer l'utilisateur",
   deleteUserConfirm: "Supprime {name} et toutes ses données.",
-  userCreated: "Utilisateur créé",
   you: "vous",
   lastSeen: "Vu {when}",
   neverSeen: "Jamais connecté",
-  version: "Version {version}",
   aboutText: "Suivi du temps de code auto-hébergé, compatible avec les plugins d'éditeur WakaTime.",
-  sourceCode: "Code source",
-  updates: "Mises à jour",
-  checkingUpdates: "Recherche de mises à jour…",
-  upToDate: "Vous avez la dernière version.",
-  updateCheckFailed: "Impossible de vérifier les mises à jour.",
-  updateCheckOff: "La vérification des mises à jour est désactivée sur ce serveur (UPDATE_CHECK).",
-  noReleases: "Aucune version publiée pour l'instant.",
-  checkForUpdates: "Rechercher des mises à jour",
   updateAvailable: "DevTime {version} est disponible.",
-  updateHowTo: "Récupérez la dernière image et redémarrez pour mettre à jour.",
-  updateShort: "Mise à jour disponible",
-  lastChecked: "vérifié {when}",
-  whatsNew: "Nouveautés",
-  allVersions: "Toutes les versions",
-  releaseNotes: "Versions",
   publicTitle: "Le temps de code de {name}",
   publicRange: "{n} derniers jours",
   memberSince: "Sur DevTime depuis le {date}",
   notShared: "Ce profil n'est pas public.",
   poweredBy: "Suivi avec DevTime",
-  justNow: "à l'instant",
-  minutesAgo: "il y a {n} min",
-  hoursAgo: "il y a {n} h",
-  daysAgo: "il y a {n} jours",
 };
 
-export type Lang = "en" | "fr";
-export type Translate = (key: StringKey, vars?: Record<string, string | number>) => string;
+/** A string of DevTime's or a shared one. */
+export type AnyKey = StringKey | UiStringKey;
+export type Translate = SharedTranslate<AnyKey>;
+export type Formats = ReturnType<typeof useSettings>["f"];
+export type { DurationStyle } from "./formats";
 
-export function resolveLang(setting: "auto" | Lang): Lang {
-  if (setting !== "auto") return setting;
-  return navigator.language.toLowerCase().startsWith("fr") ? "fr" : "en";
-}
-
-export function makeT(lang: Lang): Translate {
-  const strings = lang === "fr" ? fr : en;
-  return (key, vars) => strings[key].replace(/\{(\w+)\}/g, (_, name: string) => String(vars?.[name] ?? `{${name}}`));
-}
-
-export type DurationStyle = "long" | "short" | "decimal";
-export type Formats = ReturnType<typeof makeFormats>;
-
-export function makeFormats(lang: Lang, timeFormat: "auto" | "24h" | "12h", durationStyle: DurationStyle) {
-  const locale = lang === "fr" ? "fr-FR" : navigator.language.toLowerCase().startsWith("en") ? navigator.language : "en-GB";
-  const hour12 =
-    timeFormat === "auto" ? (new Intl.DateTimeFormat(locale, { hour: "numeric" }).resolvedOptions().hour12 ?? false) : timeFormat === "12h";
-  // Dates arrive as "YYYY-MM-DD" (the user's local day); format them at noon UTC so no zone shifts the day.
-  const asDate = (day: string) => new Date(`${day}T12:00:00Z`);
-  const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...o, timeZone: "UTC" });
-  const shortDate = fmt({ day: "numeric", month: "short" });
-  const longDate = fmt({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  const mediumDate = fmt({ day: "numeric", month: "short", year: "numeric" });
-  const weekdayShort = fmt({ weekday: "short" });
-  const weekdayLong = fmt({ weekday: "long" });
-  const monthShort = fmt({ month: "short" });
-  const monthYear = fmt({ month: "short", year: "numeric" });
-  const monthYearLong = fmt({ month: "long", year: "numeric" });
-  const number = new Intl.NumberFormat(locale);
-  const decimal = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
-  const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 });
-  const hourOnly = new Intl.DateTimeFormat(locale, { hour: "numeric", hour12, timeZone: "UTC" });
-
-  /** "2 h 30 min", "2:30" or "2.5 h", following the user's preference. */
-  function duration(seconds: number, style: DurationStyle = durationStyle): string {
-    const s = Math.max(0, seconds);
-    if (style === "decimal") return `${decimal.format(s / 3600)} h`;
-    const h = Math.floor(s / 3600);
-    const m = Math.floor((s % 3600) / 60);
-    if (style === "short") return `${h}:${String(m).padStart(2, "0")}`;
-    if (h === 0) return m === 0 && s > 0 ? "< 1 min" : `${m} min`;
-    return m ? `${number.format(h)} h ${m} min` : `${number.format(h)} h`;
-  }
-
-  return {
-    locale,
-    hour12,
-    duration,
-    /** Axis labels: whole hours ("3 h") or minutes for short spans. */
-    axisDuration(seconds: number, step: number): string {
-      if (step < 3600) return `${Math.round(seconds / 60)} min`;
-      return `${number.format(Math.round(seconds / 3600))} h`;
-    },
-    number: (n: number) => number.format(n),
-    percent: (n: number) => percent.format(n),
-    shortDate: (day: string) => shortDate.format(asDate(day)),
-    mediumDate: (day: string) => mediumDate.format(asDate(day)),
-    longDate: (day: string) => longDate.format(asDate(day)),
-    weekdayShort: (day: string) => weekdayShort.format(asDate(day)),
-    weekdayLong: (day: string) => weekdayLong.format(asDate(day)),
-    monthShort: (day: string) => monthShort.format(asDate(day)),
-    monthYear: (day: string) => monthYear.format(asDate(day)),
-    monthYearLong: (day: string) => monthYearLong.format(asDate(day)),
-    /** Two-letter weekday for month grids ("lu", "Mo"), as in Calendar. */
-    weekdayMini: (day: string) => weekdayShort.format(asDate(day)).replace(".", "").slice(0, 2),
-    hour: (h: number) => hourOnly.format(new Date(Date.UTC(2000, 0, 1, h))),
-    /** "5 min ago", "3 days ago" (timestamps, not days). */
-    relative(t: string | Date, tr: Translate): string {
-      const diff = (Date.now() - new Date(t).getTime()) / 1000;
-      if (diff < 60) return tr("justNow");
-      if (diff < 3600) return tr("minutesAgo", { n: Math.floor(diff / 60) });
-      if (diff < 86400) return tr("hoursAgo", { n: Math.floor(diff / 3600) });
-      if (diff < 30 * 86400) return tr("daysAgo", { n: Math.floor(diff / 86400) });
-      return mediumDate.format(new Date(t));
-    },
-  };
-}
+export const strings = { en, fr };

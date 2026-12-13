@@ -1,11 +1,8 @@
+import { invalidate, useApi, ConfirmDialog, CopyButton, useToast, Download, ExternalLink, Eye, EyeOff, Plus, Trash, PageHeader, Row, Switch, useSaveProfile } from "@paulbayfield/ui";
 import { useState } from "react";
 import { api, type ApiKey } from "../../lib/api";
 import { useApp } from "../../lib/app";
-import { invalidate, useApi } from "../../lib/hooks";
 import { useSettings } from "../../lib/settings";
-import { ConfirmDialog, CopyButton, useToast } from "../common";
-import { Download, ExternalLink, Eye, EyeOff, Plus, Trash } from "../icons";
-import { PageHeader, Row, Switch, useSaveProfile } from "./common";
 
 const origin = location.origin;
 
@@ -65,7 +62,7 @@ export function EditorsPage() {
                   {k.readOnly && <span className="badge">{t("readOnly")}</span>}
                 </span>
                 <code className="small muted">{revealed === k.key ? k.key : `${k.key.slice(0, 8)}-••••-••••-••••-••••••••••••`}</code>
-                <span className="small muted">{k.lastUsedAt ? t("usedAt", { when: f.relative(k.lastUsedAt, t) }) : t("neverUsed")}</span>
+                <span className="small muted">{k.lastUsedAt ? t("usedAt", { when: f.relative(k.lastUsedAt) }) : t("neverUsed")}</span>
               </div>
               <button className="icon-button small" onClick={() => setRevealed(revealed === k.key ? null : k.key)} aria-label={revealed === k.key ? t("hide") : t("reveal")}>
                 {revealed === k.key ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -118,8 +115,8 @@ export function EditorsPage() {
 
 export function DataPage() {
   const { t } = useSettings();
-  const { me, reloadProjects } = useApp();
-  const { save } = useSaveProfile();
+  const { me, setMe, reloadProjects } = useApp();
+  const { save } = useSaveProfile(setMe);
   const toast = useToast();
   const aliases = useApi<{ alias: string; project: string }[]>("/app/aliases");
   const mappings = useApi<{ extension: string; language: string }[]>("/app/mappings");
@@ -274,8 +271,8 @@ export function DataPage() {
 
 export function SharingPage() {
   const { t } = useSettings();
-  const { me, projects } = useApp();
-  const { save } = useSaveProfile();
+  const { me, setMe, projects } = useApp();
+  const { save } = useSaveProfile(setMe);
   const s = me.sharing;
   const [picked, setProject] = useState("");
   // The project list may arrive after the page opens.
@@ -411,8 +408,8 @@ function Snippet({ text }: { text: string }) {
 
 export function ReportsPage() {
   const { t } = useSettings();
-  const { me, server } = useApp();
-  const { save } = useSaveProfile();
+  const { me, setMe, server } = useApp();
+  const { save } = useSaveProfile(setMe);
   const toast = useToast();
   const [busy, setBusy] = useState(false);
   const mail = server?.mail ?? false;

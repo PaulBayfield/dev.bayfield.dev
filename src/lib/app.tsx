@@ -1,21 +1,8 @@
-// What every page of the signed-in app can reach: the user, navigation, project colours, settings.
+// What every page of the signed-in app can reach: the user, navigation, project colours.
 
 import { createContext, useContext } from "react";
 import type { Me, ProjectRow, ServerInfo } from "./api";
 import type { Route } from "./router";
-
-export type SettingsPage =
-  | "profile"
-  | "preferences"
-  | "security"
-  | "editors"
-  | "data"
-  | "sharing"
-  | "reports"
-  | "statistics"
-  | "shortcuts"
-  | "users"
-  | "about";
 
 export interface AppContextValue {
   me: Me;
@@ -31,14 +18,6 @@ export interface AppContextValue {
   projectColor: (name: string) => string;
   /** Projects in colour-slot order (all-time rank), for stacking. */
   rankedProjects: string[];
-  openSettings: (page?: SettingsPage) => void;
-  signOut: () => void;
-  sidebarVisible: boolean;
-  toggleSidebar: () => void;
-  /** The filters panel on the right (dashboard and project pages). */
-  panelVisible: boolean;
-  togglePanel: () => void;
-  openSearch: () => void;
 }
 
 export const AppContext = createContext<AppContextValue | null>(null);

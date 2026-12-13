@@ -1,11 +1,8 @@
+import { invalidate, useApi, ConfirmDialog, Dialog, Dropdown, Flame, MoreHorizontal, Pencil, Plus, Target, Trash, ToolbarExtras } from "@paulbayfield/ui";
 import { useState } from "react";
 import { api, type Goal, type Summary } from "../lib/api";
-import { invalidate, useApi } from "../lib/hooks";
 import { useSettings } from "../lib/settings";
 import type { StringKey } from "../lib/i18n";
-import { ConfirmDialog, Dialog, Dropdown } from "./common";
-import { Flame, MoreHorizontal, Pencil, Plus, Target, Trash } from "./icons";
-import { Toolbar } from "./Toolbar";
 
 const SCOPES: { id: Goal["dimension"] | "all"; label: StringKey }[] = [
   { id: "all", label: "goalScopeAll" },
@@ -28,37 +25,36 @@ export function GoalsPage() {
 
   return (
     <>
-      <Toolbar title={t("goals")} loading={goals.loading}>
+      <ToolbarExtras loading={goals.loading}>
         <button className="primary-button" onClick={() => setEditing("new")}>
           <Plus size={14} />
           {t("newGoal")}
         </button>
-      </Toolbar>
-      <div className="content">
-        <div className="page">
-          {!goals.data ? (
-            <div className="skeleton" style={{ height: 200 }} />
-          ) : goals.data.length === 0 ? (
-            <div className="card">
-              <div className="empty-state">
-                <Target size={32} />
-                <h2>{t("noGoals")}</h2>
-                <p>{t("noGoalsHint")}</p>
-                <button className="primary-button" onClick={() => setEditing("new")}>
-                  <Plus size={14} />
-                  {t("newGoal")}
-                </button>
-              </div>
+      </ToolbarExtras>
+      <div className="page">
+        {!goals.data ? (
+          <div className="skeleton" style={{ height: 200 }} />
+        ) : goals.data.length === 0 ? (
+          <div className="card">
+            <div className="empty-state">
+              <Target size={32} />
+              <h2>{t("noGoals")}</h2>
+              <p>{t("noGoalsHint")}</p>
+              <button className="primary-button" onClick={() => setEditing("new")}>
+                <Plus size={14} />
+                {t("newGoal")}
+              </button>
             </div>
-          ) : (
-            <div className="goal-cards">
-              {goals.data.map((g) => (
-                <GoalCard key={g.id} goal={g} onEdit={() => setEditing(g)} onDelete={() => setDeleting(g)} />
-              ))}
-            </div>
-          )}
-        </div>
+          </div>
+        ) : (
+          <div className="goal-cards">
+            {goals.data.map((g) => (
+              <GoalCard key={g.id} goal={g} onEdit={() => setEditing(g)} onDelete={() => setDeleting(g)} />
+            ))}
+          </div>
+        )}
       </div>
+
       {editing && <GoalDialog goal={editing === "new" ? null : editing} onClose={() => setEditing(null)} onSaved={changed} />}
       {deleting && (
         <ConfirmDialog
