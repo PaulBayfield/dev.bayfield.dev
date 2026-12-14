@@ -20,10 +20,11 @@ import {
   UserIcon,
   Users,
   type AppShortcut,
+  useRangeShortcuts,
   type SettingsGroup,
 } from "@paulbayfield/ui";
 import type { AppContextValue } from "../../lib/app";
-import { shiftRange } from "../../lib/range";
+import { DEFAULT_RANGE } from "../../lib/range";
 import { useSettings } from "../../lib/settings";
 import { DevPreferences, ProfileRows } from "./AccountPages";
 import { UsersPage } from "./AdminPages";
@@ -32,20 +33,8 @@ import { StatisticsPage } from "./StatisticsPage";
 
 /** The range keys, on the pages that show a range (the dashboard and a project's). */
 export function useShortcuts({ route, query, setQuery, me }: AppContextValue): AppShortcut[] {
-  const { t } = useSettings();
   const ranged = route.name === "dashboard" || route.name === "project";
-  const range = (id: string) => setQuery({ range: id, from: undefined, to: undefined });
-  const shift = (dir: 1 | -1) => {
-    const next = shiftRange(query, me, dir);
-    if (next) setQuery({ range: undefined, ...next });
-  };
-  const RANGE_KEYS: Record<string, string> = { w: "week", m: "month", y: "year", a: "all_time", "7": "last_7_days", "3": "last_30_days", "1": "last_12_months" };
-  return [
-    { keys: ["T"], label: t("scToday"), key: "t", run: () => range("today"), enabled: ranged },
-    { keys: ["J", "K"], label: t("scNav"), key: ["j", "n", "arrowright", "k", "p", "arrowleft"], run: (k) => shift(k === "j" || k === "n" || k === "arrowright" ? 1 : -1), enabled: ranged },
-    { keys: ["W", "M", "Y", "A"], label: t("scRanges"), key: ["w", "m", "y", "a"], run: (k) => range(RANGE_KEYS[k]), enabled: ranged },
-    { keys: ["7", "3", "1"], label: t("scLastDays"), key: ["7", "3", "1"], run: (k) => range(RANGE_KEYS[k]), enabled: ranged },
-  ];
+  return useRangeShortcuts({ query, setQuery, user: me, defaultRange: DEFAULT_RANGE }, ranged);
 }
 
 export function useSettingsPages({ me, server }: AppContextValue, shortcuts: AppShortcut[]): SettingsGroup[] {

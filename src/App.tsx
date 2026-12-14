@@ -1,8 +1,9 @@
 import { useEffect, useMemo, type CSSProperties } from "react";
-import { AppShell, SignIn, ToastProvider, api, invalidate, useApi, useAuth } from "@paulbayfield/ui";
+import { AppShell, RangeControls, SignIn, ToastProvider, api, invalidate, useApi, useAuth } from "@paulbayfield/ui";
 import type { Me, ProjectRow, ServerInfo } from "./lib/api";
 import { AppContext, type AppContextValue } from "./lib/app";
 import { projectPalette } from "./lib/colors";
+import { DEFAULT_RANGE } from "./lib/range";
 import { useRouter } from "./lib/router";
 import { SettingsProvider, useSettings } from "./lib/settings";
 import { DevSidebar } from "./components/Sidebar";
@@ -11,7 +12,6 @@ import { ProjectsPage } from "./components/ProjectsPage";
 import { GoalsPage } from "./components/GoalsPage";
 import { PublicProfile } from "./components/PublicProfile";
 import { FilterPanel } from "./components/FilterPanel";
-import { RangeControls } from "./components/RangeControls";
 import { useSearch } from "./components/search";
 import { useSettingsPages, useShortcuts } from "./components/settings/pages";
 
@@ -106,7 +106,7 @@ function Shell({ me, setMe, router, signOut }: { me: Me; setMe: (me: Me) => void
         signOut={signOut}
         version={server?.version && server.version !== "dev" ? server.version : __APP_VERSION__}
         title={title}
-        actions={ranged && <RangeControls />}
+        actions={ranged && <RangeControls query={router.query} setQuery={router.setQuery} user={me} defaultRange={DEFAULT_RANGE} />}
         sidebar={<DevSidebar />}
         panel={ranged ? <FilterPanel project={r.name === "project" ? r.project : undefined} /> : undefined}
         search={search}
